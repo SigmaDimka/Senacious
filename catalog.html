@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Каталог парфюмерии — Senacious</title>
+  <link rel="stylesheet" href="css/common.css"/>
+  <link rel="stylesheet" href="css/catalog.css"/>
+</head>
+<body class="page">
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Senacious — на главную">
+        <svg class="logo__mark" width="36" height="44" viewBox="0 0 60 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="20" y="3" width="20" height="10" rx="2" stroke="#B89B72" stroke-width="2.2"/>
+            <line x1="25" y1="3" x2="25" y2="13" stroke="#B89B72" stroke-width="1.5"/>
+            <line x1="35" y1="3" x2="35" y2="13" stroke="#B89B72" stroke-width="1.5"/>
+            <rect x="24" y="13" width="12" height="6" stroke="#B89B72" stroke-width="2"/>
+            <line x1="22" y1="16" x2="38" y2="16" stroke="#B89B72" stroke-width="1.5"/>
+            <path d="M24 19 L11 24 L5 34 L10 66 C10.6 69.5 13 71 17 71 H43 C47 71 49.4 69.5 50 66 L55 34 L49 24 L36 19 Z" stroke="#B89B72" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M30 26 C30 26 17 42 17 51 C17 58.2 22.8 64 30 64 C37.2 64 43 58.2 43 51 C43 42 30 26 30 26 Z" stroke="#B89B72" stroke-width="1.8"/>
+            <text x="30" y="56" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="25" font-weight="600" fill="#1E1E22">S</text>
+          </svg>
+        <span class="logo__text">
+          <span class="logo__title">SENACIOUS</span>
+          <span class="logo__subtitle">Парфюмерия и отливанты</span>
+        </span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="header__menu">
+          <li><a class="header__link" href="index.html">Главная</a></li><li><a class="header__link header__link--active" href="catalog.html">Каталог</a></li><li><a class="header__link" href="brands.html">Бренды</a></li><li><a class="header__link" href="aromabox.html">Aroma Box</a></li><li><a class="header__link" href="promos.html">Акции</a></li><li><a class="header__link" href="contacts.html">Контакты</a></li><li><a class="header__link" href="test.html">Тест</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <div class="search">
+          <input class="search__input" id="live-search-input" type="search"
+                 placeholder="Поиск аромата, бренда или ноты..." autocomplete="off" aria-label="Поиск по каталогу"/>
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <div class="search__results" id="live-search-results" hidden></div>
+        </div>
+
+        <a class="icon-button" href="account.html?tab=favorites" title="Избранное" aria-label="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-count" id="fav-badge" hidden>0</span>
+        </a>
+
+        <a class="header__account" href="account.html?tab=orders" title="Личный кабинет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Кабинет</span>
+        </a>
+
+        <button class="button button--dark header__cart" type="button" data-open-cart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="header__cart-label">Корзина</span>
+          <span class="badge-count" id="cart-badge">0</span>
+        </button>
+
+        <button class="header__burger" type="button" data-menu-toggle
+                aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container">
+        <div class="search">
+          <input class="search__input" id="mobile-search-input" type="search"
+                 placeholder="Поиск аромата, бренда или ноты..." autocomplete="off" aria-label="Поиск по каталогу"/>
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <div class="search__results" id="mobile-search-results" hidden></div>
+        </div>
+        <nav class="mobile-menu__grid" aria-label="Мобильная навигация">
+          <a class="mobile-menu__link" href="index.html">Главная</a><a class="mobile-menu__link" href="catalog.html">Каталог</a><a class="mobile-menu__link" href="brands.html">Бренды</a><a class="mobile-menu__link" href="aromabox.html">Aroma Box</a><a class="mobile-menu__link" href="promos.html">Акции</a><a class="mobile-menu__link" href="contacts.html">Контакты</a><a class="mobile-menu__link" href="test.html">Тест</a><a class="mobile-menu__link" href="account.html">Личный кабинет</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__breadcrumbs"><a href="index.html">Главная</a> / Каталог парфюмерии</div>
+        <h1 class="page-hero__title">Каталог парфюмерии и отливантов</h1>
+        <p class="page-hero__desc">Оригинальные флаконы и отливанты от 1.5 мл • Найдено позиций: <span id="catalog-count">14</span></p>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="catalog-tabs" role="tablist" aria-label="Категории">
+            <button class="tab tab--active" type="button" data-category-tab="Все">Все ароматы</button><button class="tab" type="button" data-category-tab="Женская">Женская</button><button class="tab" type="button" data-category-tab="Мужская">Мужская</button><button class="tab" type="button" data-category-tab="Нишевая">Нишевая</button><button class="tab" type="button" data-category-tab="Отливанты">Отливанты</button><button class="tab" type="button" data-category-tab="Aroma Box">Aroma Box</button>
+          </div>
+          <div class="catalog-toolbar__right">
+            <button class="button button--ghost filters-toggle" type="button" data-filters-toggle>Фильтры</button>
+            <select class="select" id="catalog-sort" aria-label="Сортировка">
+              <option value="popular">Сортировка: по популярности</option>
+              <option value="price_asc">Сначала дешевле</option>
+              <option value="price_desc">Сначала дороже</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filters" id="catalog-filters">
+            <div class="filters__panel">
+              <div class="filters__head">
+                <h2 class="filters__title">Фильтры</h2>
+                <button class="filters__reset" type="button" data-filters-reset>Сбросить</button>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Ольфакторные ноты</div>
+                <div class="filter-chips"><button class="filter-chip" type="button" data-filter="notes" data-value="Бергамот">Бергамот</button><button class="filter-chip" type="button" data-filter="notes" data-value="Вишня">Вишня</button><button class="filter-chip" type="button" data-filter="notes" data-value="Ваниль">Ваниль</button><button class="filter-chip" type="button" data-filter="notes" data-value="Амбра">Амбра</button><button class="filter-chip" type="button" data-filter="notes" data-value="Сандал">Сандал</button><button class="filter-chip" type="button" data-filter="notes" data-value="Жасмин">Жасмин</button><button class="filter-chip" type="button" data-filter="notes" data-value="Мускус">Мускус</button><button class="filter-chip" type="button" data-filter="notes" data-value="Кедр">Кедр</button><button class="filter-chip" type="button" data-filter="notes" data-value="Уд">Уд</button><button class="filter-chip" type="button" data-filter="notes" data-value="Шафран">Шафран</button></div>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Пол</div>
+                <label class="filter-check"><input type="checkbox" data-filter="genders" value="Женский"/><span>Женский</span></label><label class="filter-check"><input type="checkbox" data-filter="genders" value="Мужской"/><span>Мужской</span></label><label class="filter-check"><input type="checkbox" data-filter="genders" value="Унисекс"/><span>Унисекс</span></label>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Семейство</div>
+                <label class="filter-check"><input type="checkbox" data-filter="families" value="Цветочные"/><span>Цветочные</span></label><label class="filter-check"><input type="checkbox" data-filter="families" value="Гурманские"/><span>Гурманские</span></label><label class="filter-check"><input type="checkbox" data-filter="families" value="Восточные"/><span>Восточные</span></label><label class="filter-check"><input type="checkbox" data-filter="families" value="Древесные"/><span>Древесные</span></label><label class="filter-check"><input type="checkbox" data-filter="families" value="Свежие"/><span>Свежие</span></label>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Объем</div>
+                <div class="filter-chips"><button class="filter-chip" type="button" data-filter="volumes" data-value="1.5 мл">1.5 мл</button><button class="filter-chip" type="button" data-filter="volumes" data-value="5 мл">5 мл</button><button class="filter-chip" type="button" data-filter="volumes" data-value="10 мл">10 мл</button><button class="filter-chip" type="button" data-filter="volumes" data-value="50 мл">50 мл</button><button class="filter-chip" type="button" data-filter="volumes" data-value="100 мл">100 мл</button></div>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Концентрация</div>
+                <label class="filter-check"><input type="checkbox" data-filter="concentrations" value="EDP"/><span>EDP</span></label><label class="filter-check"><input type="checkbox" data-filter="concentrations" value="EDT"/><span>EDT</span></label><label class="filter-check"><input type="checkbox" data-filter="concentrations" value="Extrait de Parfum"/><span>Extrait de Parfum</span></label>
+              </div>
+
+              <div class="filters__group">
+                <div class="filters__label">Бренд</div>
+                <div class="filters__scroll"><label class="filter-check"><input type="checkbox" data-filter="brands" value="BYREDO"/><span>BYREDO</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="CREED"/><span>CREED</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="EX NIHILO"/><span>EX NIHILO</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="JO MALONE"/><span>JO MALONE</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="JULIETTE HAS A GUN"/><span>JULIETTE HAS A GUN</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="KILIAN"/><span>KILIAN</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="LE LABO"/><span>LE LABO</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="MAISON FRANCIS KURKDJIAN"/><span>MAISON FRANCIS KURKDJIAN</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="OJAR"/><span>OJAR</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="ROJA"/><span>ROJA</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="SENACIOUS"/><span>SENACIOUS</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="TOM FORD"/><span>TOM FORD</span></label><label class="filter-check"><input type="checkbox" data-filter="brands" value="XERJOFF"/><span>XERJOFF</span></label></div>
+              </div>
+
+              <div class="filters__group">
+                <div class="price-head">
+                  <span>Цена до</span>
+                  <span class="price-value" id="price-value">40 000 ₽</span>
+                </div>
+                <input class="price-range" id="price-range" type="range" min="1000" max="40000" step="500" value="40000" aria-label="Максимальная цена"/>
+              </div>
+            </div>
+          </aside>
+
+          <div class="catalog-results">
+            <div class="catalog-grid" id="catalog-grid">
+              <article class="product-card" data-product-id="kilian-gggb"
+          data-category="Нишевая" data-gender="Женский"
+          data-family="Цветочные" data-concentration="EDP"
+          data-brand="KILIAN" data-notes="Османтус|Жасмин|Тубероза|Нарцисс|Амбра|Кедр"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="890"
+          data-rating="4.9" data-popular="99" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="kilian-gggb"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="kilian-gggb"
+                  aria-label="Открыть KILIAN Good Girl Gone Bad">
+            <img src="images/kilian-gggb.png" alt="KILIAN Good Girl Gone Bad" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">KILIAN</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="kilian-gggb">Good Girl Gone Bad</button>
+            </h3>
+            <p class="product-card__notes">Османтус • Жасмин • Тубероза</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="890" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="2490" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="4690" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="21900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="32500" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>890 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="kilian-gggb" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="tomford-cherry"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Гурманские" data-concentration="EDP"
+          data-brand="TOM FORD" data-notes="Вишня|Миндаль|Ваниль|Сандал|Кедр|Жасмин"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="1190"
+          data-rating="4.9" data-popular="100" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="tomford-cherry"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="tomford-cherry"
+                  aria-label="Открыть TOM FORD Lost Cherry">
+            <img src="images/tomford-cherry.png" alt="TOM FORD Lost Cherry" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">TOM FORD</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="tomford-cherry">Lost Cherry</button>
+            </h3>
+            <p class="product-card__notes">Вишня • Миндаль • Ваниль</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1190" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3290" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="6190" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="26900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="38900" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 190 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="tomford-cherry" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="roja-scandal"
+          data-category="Нишевая" data-gender="Женский"
+          data-family="Цветочные" data-concentration="Extrait de Parfum"
+          data-brand="ROJA" data-notes="Бергамот|Жасмин|Мускус|Сандал"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл" data-price="1250"
+          data-rating="4.8" data-popular="92" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">NEW</span>
+            <button class="product-card__fav" type="button" data-fav="roja-scandal"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="roja-scandal"
+                  aria-label="Открыть ROJA Scandal Pour Femme">
+            <img src="images/roja-scandal.png" alt="ROJA Scandal Pour Femme" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">ROJA</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="roja-scandal">Scandal Pour Femme</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Жасмин • Мускус</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1250" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3590" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="6890" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="29400" data-vol="50 мл">50 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 250 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.8 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="roja-scandal" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="xerjoff-ether"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Восточные" data-concentration="Extrait de Parfum"
+          data-brand="XERJOFF" data-notes="Бергамот|Уд|Ваниль|Амбра|Мускус"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл" data-price="1290"
+          data-rating="4.9" data-popular="95" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="xerjoff-ether"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="xerjoff-ether"
+                  aria-label="Открыть XERJOFF Ether">
+            <img src="images/xerjoff-ether.png" alt="XERJOFF Ether" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">XERJOFF</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="xerjoff-ether">Ether</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Уд • Ваниль</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1290" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3750" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="7190" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="28900" data-vol="50 мл">50 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 290 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="xerjoff-ether" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="jhag-lustforsun"
+          data-category="Женская" data-gender="Женский"
+          data-family="Цветочные" data-concentration="EDP"
+          data-brand="JULIETTE HAS A GUN" data-notes="Бергамот|Жасмин|Ваниль|Мускус|Амбра"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="690"
+          data-rating="4.7" data-popular="88" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__concentration">EDP</span>
+            <button class="product-card__fav" type="button" data-fav="jhag-lustforsun"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="jhag-lustforsun"
+                  aria-label="Открыть JULIETTE HAS A GUN Lust For Sun">
+            <img src="images/jhag-lustforsun.png" alt="JULIETTE HAS A GUN Lust For Sun" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">JULIETTE HAS A GUN</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="jhag-lustforsun">Lust For Sun</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Жасмин • Ваниль</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="690" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="1790" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="3290" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="9800" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="13400" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>690 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.7 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="jhag-lustforsun" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="ojar-halwakiss"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Гурманские" data-concentration="EDP"
+          data-brand="OJAR" data-notes="Шафран|Ваниль|Амбра"
+          data-volumes="1.5 мл|5 мл|10 мл|100 мл" data-price="950"
+          data-rating="4.8" data-popular="86" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">NEW</span>
+            <button class="product-card__fav" type="button" data-fav="ojar-halwakiss"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="ojar-halwakiss"
+                  aria-label="Открыть OJAR Halwa Kiss">
+            <img src="images/ojar-halwakiss.png" alt="OJAR Halwa Kiss" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">OJAR</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="ojar-halwakiss">Halwa Kiss</button>
+            </h3>
+            <p class="product-card__notes">Шафран • Ваниль • Амбра</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="950" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="2590" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="4890" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="19900" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>950 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.8 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="ojar-halwakiss" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="byredo-baldafrique"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Древесные" data-concentration="EDP"
+          data-brand="BYREDO" data-notes="Бергамот|Кедр|Амбра|Мускус|Жасмин"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="890"
+          data-rating="4.9" data-popular="98" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="byredo-baldafrique"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="byredo-baldafrique"
+                  aria-label="Открыть BYREDO Bal d&#x27;Afrique">
+            <img src="images/byredo-baldafrique.jpg" alt="BYREDO Bal d&#x27;Afrique" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">BYREDO</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="byredo-baldafrique">Bal d&#x27;Afrique</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Кедр • Амбра</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="890" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="2390" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="4490" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="17900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="24500" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>890 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="byredo-baldafrique" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="mfk-baccarat540"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Восточные" data-concentration="EDP"
+          data-brand="MAISON FRANCIS KURKDJIAN" data-notes="Шафран|Жасмин|Амбра|Кедр"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="1290"
+          data-rating="4.9" data-popular="97" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="mfk-baccarat540"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="mfk-baccarat540"
+                  aria-label="Открыть MAISON FRANCIS KURKDJIAN Baccarat Rouge 540">
+            <img src="images/mfk-baccarat540.jpg" alt="MAISON FRANCIS KURKDJIAN Baccarat Rouge 540" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">MAISON FRANCIS KURKDJIAN</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="mfk-baccarat540">Baccarat Rouge 540</button>
+            </h3>
+            <p class="product-card__notes">Шафран • Жасмин • Амбра</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1290" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3690" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="6990" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="27900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="39500" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 290 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="mfk-baccarat540" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="lelabo-santal33"
+          data-category="Нишевая" data-gender="Унисекс"
+          data-family="Древесные" data-concentration="EDP"
+          data-brand="LE LABO" data-notes="Сандал|Кедр|Амбра"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="1150"
+          data-rating="4.8" data-popular="91" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__concentration">EDP</span>
+            <button class="product-card__fav" type="button" data-fav="lelabo-santal33"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="lelabo-santal33"
+                  aria-label="Открыть LE LABO Santal 33">
+            <img src="images/lelabo-santal33.jpg" alt="LE LABO Santal 33" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">LE LABO</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="lelabo-santal33">Santal 33</button>
+            </h3>
+            <p class="product-card__notes">Сандал • Кедр • Амбра</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1150" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3190" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="5990" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="22900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="31900" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 150 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.8 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="lelabo-santal33" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="exnihilo-fleur"
+          data-category="Женская" data-gender="Унисекс"
+          data-family="Цветочные" data-concentration="EDP"
+          data-brand="EX NIHILO" data-notes="Бергамот|Жасмин|Мускус"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="1090"
+          data-rating="4.8" data-popular="94" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="exnihilo-fleur"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="exnihilo-fleur"
+                  aria-label="Открыть EX NIHILO Fleur Narcotique">
+            <img src="images/exnihilo-fleur.jpg" alt="EX NIHILO Fleur Narcotique" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">EX NIHILO</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="exnihilo-fleur">Fleur Narcotique</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Жасмин • Мускус</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1090" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="2990" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="5690" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="21500" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="29900" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 090 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.8 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="exnihilo-fleur" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="jomalone-woodsage"
+          data-category="Женская" data-gender="Унисекс"
+          data-family="Свежие" data-concentration="EDT"
+          data-brand="JO MALONE" data-notes="Мускус|Бергамот"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="690"
+          data-rating="4.7" data-popular="87" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__concentration">EDT</span>
+            <button class="product-card__fav" type="button" data-fav="jomalone-woodsage"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="jomalone-woodsage"
+                  aria-label="Открыть JO MALONE Wood Sage &amp; Sea Salt">
+            <img src="images/jomalone-woodsage.jpg" alt="JO MALONE Wood Sage &amp; Sea Salt" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">JO MALONE</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="jomalone-woodsage">Wood Sage &amp; Sea Salt</button>
+            </h3>
+            <p class="product-card__notes">Мускус • Бергамот</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="690" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="1850" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="3390" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="11200" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="15800" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>690 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.7 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="jomalone-woodsage" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="creed-aventus"
+          data-category="Мужская" data-gender="Мужской"
+          data-family="Древесные" data-concentration="EDP"
+          data-brand="CREED" data-notes="Бергамот|Мускус|Ваниль|Амбра|Жасмин"
+          data-volumes="1.5 мл|5 мл|10 мл|50 мл|100 мл" data-price="1190"
+          data-rating="4.9" data-popular="96" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge">ХИТ</span>
+            <button class="product-card__fav" type="button" data-fav="creed-aventus"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="creed-aventus"
+                  aria-label="Открыть CREED Aventus">
+            <img src="images/creed-aventus.jpg" alt="CREED Aventus" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">CREED</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="creed-aventus">Aventus</button>
+            </h3>
+            <p class="product-card__notes">Бергамот • Мускус • Ваниль</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="1190" data-vol="1.5 мл">1.5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="1" data-price="3290" data-vol="5 мл">5 мл</button><button class="sku" type="button" data-card-sku data-sku-index="2" data-price="6290" data-vol="10 мл">10 мл</button><button class="sku" type="button" data-card-sku data-sku-index="3" data-price="24900" data-vol="50 мл">50 мл</button><button class="sku" type="button" data-card-sku data-sku-index="4" data-price="35900" data-vol="100 мл">100 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>1 190 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="creed-aventus" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="aromabox-niche2026"
+          data-category="Aroma Box" data-gender="Унисекс"
+          data-family="Восточные" data-concentration="EDP"
+          data-brand="SENACIOUS" data-notes="Вишня|Шафран|Амбра|Бергамот|Уд|Ваниль"
+          data-volumes="1.5 мл" data-price="4990"
+          data-rating="5" data-popular="98" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge product-card__badge--box">AROMA BOX</span>
+            <button class="product-card__fav" type="button" data-fav="aromabox-niche2026"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="aromabox-niche2026"
+                  aria-label="Открыть SENACIOUS Aroma Box «Нишевые хиты 2026»">
+            <img src="images/aromabox-niche2026.jpg" alt="SENACIOUS Aroma Box «Нишевые хиты 2026»" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">SENACIOUS</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="aromabox-niche2026">Aroma Box «Нишевые хиты 2026»</button>
+            </h3>
+            <p class="product-card__notes">Вишня • Шафран • Амбра</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="4990" data-vol="1.5 мл">1.5 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>4 990 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 5 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="aromabox-niche2026" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+<article class="product-card" data-product-id="aromabox-gourmand"
+          data-category="Aroma Box" data-gender="Унисекс"
+          data-family="Гурманские" data-concentration="EDP"
+          data-brand="SENACIOUS" data-notes="Вишня|Ваниль|Шафран|Амбра|Сандал"
+          data-volumes="1.5 мл" data-price="3890"
+          data-rating="4.9" data-popular="90" data-small-volumes="true">
+          <div class="product-card__top">
+            <span class="product-card__badge product-card__badge--box">AROMA BOX</span>
+            <button class="product-card__fav" type="button" data-fav="aromabox-gourmand"
+                    aria-label="Добавить в избранное" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <button class="product-card__photo" type="button" data-product-open="aromabox-gourmand"
+                  aria-label="Открыть SENACIOUS Aroma Box «Гурманская коллекция»">
+            <img src="images/aromabox-gourmand.jpg" alt="SENACIOUS Aroma Box «Гурманская коллекция»" loading="lazy"/>
+          </button>
+
+          <div class="product-card__info">
+            <div class="product-card__brand">SENACIOUS</div>
+            <h3 class="product-card__name">
+              <button type="button" data-product-open="aromabox-gourmand">Aroma Box «Гурманская коллекция»</button>
+            </h3>
+            <p class="product-card__notes">Вишня • Ваниль • Шафран</p>
+          </div>
+
+          <div class="product-card__skus" role="group" aria-label="Выберите объём">
+            <button class="sku sku--active" type="button" data-card-sku data-sku-index="0" data-price="3890" data-vol="1.5 мл">1.5 мл</button>
+          </div>
+
+          <div class="product-card__bottom">
+            <div>
+              <div class="product-card__price" data-price-label>3 890 ₽</div>
+              <div class="product-card__meta" data-meta-label>1.5 мл • 4.9 ★</div>
+            </div>
+            <button class="button button--dark button--sm" type="button"
+                    data-add-to-cart="aromabox-gourmand" data-sku-index="0">В корзину</button>
+          </div>
+        </article>
+            </div>
+            <div class="catalog-empty" id="catalog-empty" hidden>
+              <div class="catalog-empty__title">Ароматы не найдены</div>
+              <p class="catalog-empty__text">Попробуйте изменить выбранные ноты или сбросить часть фильтров.</p>
+              <button class="button button--dark" type="button" data-filters-reset>Сбросить фильтры</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Senacious — на главную">
+        <svg class="logo__mark" width="36" height="44" viewBox="0 0 60 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="20" y="3" width="20" height="10" rx="2" stroke="#B89B72" stroke-width="2.2"/>
+            <line x1="25" y1="3" x2="25" y2="13" stroke="#B89B72" stroke-width="1.5"/>
+            <line x1="35" y1="3" x2="35" y2="13" stroke="#B89B72" stroke-width="1.5"/>
+            <rect x="24" y="13" width="12" height="6" stroke="#B89B72" stroke-width="2"/>
+            <line x1="22" y1="16" x2="38" y2="16" stroke="#B89B72" stroke-width="1.5"/>
+            <path d="M24 19 L11 24 L5 34 L10 66 C10.6 69.5 13 71 17 71 H43 C47 71 49.4 69.5 50 66 L55 34 L49 24 L36 19 Z" stroke="#B89B72" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M30 26 C30 26 17 42 17 51 C17 58.2 22.8 64 30 64 C37.2 64 43 58.2 43 51 C43 42 30 26 30 26 Z" stroke="#B89B72" stroke-width="1.8"/>
+            <text x="30" y="56" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="25" font-weight="600" fill="#FFFFFF">S</text>
+          </svg>
+        <span class="logo__text">
+          <span class="logo__title">SENACIOUS</span>
+          <span class="logo__subtitle">Парфюмерия и отливанты</span>
+        </span>
+      </a>
+          <p class="footer__desc">Интернет-магазин оригинальной люксовой и нишевой парфюмерии, отливантов от 1.5 мл и фирменных наборов Aroma Box.</p>
+          <div class="footer__trust">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Маркировка «Честный ЗНАК»
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Каталог</h2>
+          <ul class="footer__list"><li><a class="footer__link" href="catalog.html?category=%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F">Женская парфюмерия</a></li><li><a class="footer__link" href="catalog.html?category=%D0%9C%D1%83%D0%B6%D1%81%D0%BA%D0%B0%D1%8F">Мужская парфюмерия</a></li><li><a class="footer__link" href="catalog.html?category=%D0%9D%D0%B8%D1%88%D0%B5%D0%B2%D0%B0%D1%8F">Нишевая и селективная</a></li><li><a class="footer__link" href="catalog.html?category=%D0%9E%D1%82%D0%BB%D0%B8%D0%B2%D0%B0%D0%BD%D1%82%D1%8B">Пробники и отливанты</a></li><li><a class="footer__link" href="aromabox.html">Наборы Aroma Box</a></li></ul>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Покупателям</h2>
+          <ul class="footer__list"><li><a class="footer__link" href="brands.html">Алфавит брендов A–Z</a></li><li><a class="footer__link" href="promos.html">Акции и промокоды</a></li><li><a class="footer__link" href="test.html">Тест: подобрать аромат</a></li><li><a class="footer__link" href="contacts.html">Доставка СДЭК и Почта РФ</a></li><li><a class="footer__link" href="account.html?tab=favorites">Личный кабинет и избранное</a></li></ul>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Контакты</h2>
+          <div class="footer__contacts">
+            <span class="footer__phone">8 (900) 479-56-70</span>
+            <span>info@senacious.ru</span>
+            <span class="footer__muted">Ежедневно с 09:00 до 21:00 (МСК)</span>
+            <span class="footer__muted">Оплата: ЮKassa (карты), СБП</span>
+            <span class="footer__muted">ООО «Синэйшенс» • Доставка по РФ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div>© 2026 ООО «Синэйшенс» (senacious.ru). Все права защищены.</div>
+        <div class="footer__bottom-links">
+          <span>100% оригинальная продукция</span>
+          <span>•</span>
+          <a class="footer__link" href="#">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="product-modal" hidden>
+    <div class="modal__dialog modal__dialog--product" id="product-modal-content" role="dialog" aria-modal="true" aria-label="Карточка товара"></div>
+  </div>
+
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <div>
+        <h2 class="cart-drawer__title">Корзина</h2>
+        <p class="cart-drawer__subtitle">Оформление заказа в 2–3 клика</p>
+      </div>
+      <button class="icon-button" type="button" data-close-cart aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body" id="cart-body"></div>
+  </aside>
+
+  <div class="cookie" id="cookie-banner">
+    <p>Мы используем файлы cookies для корректной работы корзины, подбора ароматов.</p>
+    <button class="button button--dark button--sm" type="button" data-cookie-accept>Хорошо</button>
+  </div>
+
+  <div class="toast-stack" id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

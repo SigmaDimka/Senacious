@@ -1,0 +1,35 @@
+.aromabox-section {
+  padding: 40px 0 64px;
+}
+
+.aromabox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.aromabox-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  font-size: 13px;
+  color: #525252;
+}
+
+.aromabox-note svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+@media (max-width: 640px) {
+  .aromabox-grid {
+    grid-template-columns: 1fr;
+  }
+}
